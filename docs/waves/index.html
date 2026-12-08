@@ -33,8 +33,8 @@
     }
     main { max-width: 1200px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem); }
     a { color: var(--accent); }
-    h1 { margin-bottom: 0.25rem; font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.05; letter-spacing: -.04em; }
-    h2 { margin-top: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h1 { margin-bottom: 0.25rem; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.04em; }
+    h2 { margin: 3rem 0 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
     .subtitle { color: var(--muted); margin-top: 0; }
     .grid {
       display: grid;
@@ -55,19 +55,19 @@
 </head>
 <body>
   <main>
-    <p><a href="../">← Back to all pages</a></p>
+    <p><a href="../">← Back to landing page</a></p>
 
     <h1>Wave Data Sets</h1>
-    <p class="subtitle">Description of available wave data sets on arp-center-share Google Bucket.</p>
+    <p class="subtitle">Description of available wave data sets on <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&forceOnBucketsSortingFiltering=true&project=ggn-nmfs-pi-infra-1" target="_blank" rel="noopener noreferrer">nmfs-pifsc-esd-center-share Google Bucket</a>.</p>
 
-    <h2>Overview</h2>
+    <h2>Data Set Comparisons</h2>
     
     <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wave Dataset Comparison</title>
+<title>Waves | Environmental Data Summary</title>
 <style>
     :root {
       --bg: #ffffff;
@@ -95,8 +95,9 @@
     line-height: 1.5;
   }
   main { max-width: 1200px; margin: 0 auto; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); margin: 0 0 0.5rem; line-height: 1.05; letter-spacing: -.04em; }
-  p.intro { margin: 0 0 1.5rem; color: var(--muted); max-width: 70ch; }
+  main main { max-width: none; margin: 0; padding: 0; }
+  h1 { font-size: clamp(1.8rem, 4vw, 3.2rem); margin: 0 0 0.5rem; line-height: 1.05; letter-spacing: -.04em; }
+  p.intro { margin: 0 0 1rem; padding: 0; color: var(--muted); max-width: 70ch; }
   .table-wrap { overflow-x: auto; }
   table {
     width: 100%;
@@ -118,7 +119,6 @@
 </head>
 <body>
 <main>
-  <h1>Wave Dataset Comparison</h1>
   <p class="intro">Six modeled wave datasets for the Pacific Islands: how they were produced, their resolution, and the years they cover.</p>
 
   <div class="table-wrap">
@@ -137,33 +137,6 @@
       </thead>
       <tbody>
         <tr>
-          <td>PacIOOS SWAN</td>
-          <td>PacIOOS / UH Mānoa SOEST</td>
-          <td>Regional nearshore wave forecast model (SWAN), forecast archive</td>
-          <td>~500 m (Hawaiʻi, Guam, Marianas); ~250–275 m (American Samoa); ~50 m (Apra Harbor)</td>
-          <td>Hourly</td>
-          <td>Start varies by island (verify); rolling to present</td>
-          <td>Wave height, direction, period</td>
-        </tr>
-        <tr>
-          <td>PacIOOS WW3</td>
-          <td>PacIOOS / UH Mānoa SOEST</td>
-          <td>Regional wave forecast model (WAVEWATCH III), forecast archive</td>
-          <td>~5 km (0.05°)</td>
-          <td>Hourly</td>
-          <td>Hawaiʻi 2011–, Mariana 2012–, Samoa 2013– (rolling)</td>
-          <td>Total, swell and wind-wave height, period, direction</td>
-        </tr>
-        <tr>
-          <td>NOAA/NCEP WW3 hindcast</td>
-          <td>NOAA/NCEP EMC</td>
-          <td>Global wave hindcast (CFSR winds)</td>
-          <td>0.5° global; 10 arcmin (~1/6°) regional nests</td>
-          <td>Hourly (verify)</td>
-          <td>1979–2009</td>
-          <td>Wave height, period, direction, spectral partitions</td>
-        </tr>
-        <tr>
           <td>WAVERYS</td>
           <td>Copernicus Marine (Data Marine)</td>
           <td>Global wave reanalysis</td>
@@ -173,7 +146,7 @@
           <td>Significant wave height, periods, direction, swell, wind waves, Stokes drift</td>
         </tr>
         <tr>
-          <td>ERA5 waves</td>
+          <td>ERA5</td>
           <td>Copernicus (CDS Climate) / ECMWF</td>
           <td>Global reanalysis (coupled atmosphere–wave)</td>
           <td>~0.36° native; 0.5° as distributed</td>
@@ -182,7 +155,34 @@
           <td>Wave height, mean/peak period and direction, spectra</td>
         </tr>
         <tr>
-          <td>CORA</td>
+          <td>WAVEWATCH3</td>
+          <td>PacIOOS / UH Mānoa SOEST</td>
+          <td>Regional wave forecast model (WAVEWATCH III), forecast archive</td>
+          <td>~5 km (0.05°)</td>
+          <td>Hourly</td>
+          <td>Hawaiʻi 2011–, Mariana 2012–, Samoa 2013– (rolling)</td>
+          <td>Total, swell and wind-wave height, period, direction</td>
+        </tr>
+        <tr>
+          <td>WAVEWATCH3 hindcast</td>
+          <td>NOAA/NCEP EMC</td>
+          <td>Global wave hindcast (CFSR winds)</td>
+          <td>0.5° global; 10 arcmin (~1/6°) regional nests</td>
+          <td>Hourly (verify)</td>
+          <td>1979–2009</td>
+          <td>Wave height, period, direction, spectral partitions</td>
+        </tr>
+        <tr>
+          <td>SWAN PacIOOS</td>
+          <td>PacIOOS / UH Mānoa SOEST</td>
+          <td>Regional nearshore wave forecast model (SWAN), forecast archive</td>
+          <td>~500 m (Hawaiʻi, Guam, Marianas); ~250–275 m (American Samoa); ~50 m (Apra Harbor)</td>
+          <td>Hourly</td>
+          <td>Start varies by island (verify); rolling to present</td>
+          <td>Wave height, direction, period</td>
+        </tr>
+        <tr>
+          <td>SWANCORA PAC</td>
           <td>NOAA NOS CO-OPS</td>
           <td>Coupled ADCIRC + SWAN coastal reanalysis</td>
           <td>200–500 m at the coast (unstructured mesh)</td>
@@ -223,7 +223,7 @@
     </div> -->
 
     <footer>
-      Last updated: YYYY-MM-DD · <a href="https://github.com/USER/REPO">View repository</a>
+Last updated: 2026-12-07 · <a href="https://github.com/USER/REPO">View repository</a>
     </footer>
   </main>
 </body>
