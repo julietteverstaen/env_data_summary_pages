@@ -31,6 +31,24 @@
       color: var(--text);
       line-height: 1.6;
     }
+    .page-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      padding: 2rem 1.25rem;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+    }
+    aside h2 { margin: 0 0 1rem; border: 0; padding: 0; font-size: 1rem; }
+    aside ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+    aside a { display: block; padding: .5rem .65rem; border-radius: .4rem; text-decoration: none; }
+    aside a:hover, aside a:focus-visible { background: #e5f2f5; outline: none; }
+    @media (max-width: 640px) {
+      .page-layout { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
     main { max-width: 1200px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem); }
     a { color: var(--accent); }
     h1 { margin-bottom: 0.25rem; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.04em; }
@@ -54,13 +72,25 @@
   </style>
 </head>
 <body>
+  <div class="page-layout">
+  <aside>
+    <p class="subtitle"><a href="../">← Landing Page</a></p>
+    <h2>Wave Data Sets</h2>
+    <nav aria-label="Wave page sections">
+      <ul>
+<li><a href="#overview">Overview</a></li>
+        <li><a href="#temporal-spatial-visuals">Temporal and Spatial Visuals</a></li>
+<li><a href="#comparisons">Comparisons</a></li>
+        <li><a href="#overlap-with-ncrmp">Overlap with NCRMP</a></li>
+        <li><a href="#wave-exposure">Wave Exposure</a></li>
+      </ul>
+    </nav>
+  </aside>
   <main>
-    <p><a href="../">← Back to landing page</a></p>
-
     <h1>Wave Data Sets</h1>
     <p class="subtitle">Description of available wave data sets on <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&forceOnBucketsSortingFiltering=true&project=ggn-nmfs-pi-infra-1" target="_blank" rel="noopener noreferrer">nmfs-pifsc-esd-center-share Google Bucket</a>.</p>
 
-    <h2>Data Set Comparisons</h2>
+<h2 id="overview">Overview</h2>
     
     <!DOCTYPE html>
 <html lang="en">
@@ -137,7 +167,7 @@
       </thead>
       <tbody>
         <tr>
-          <td>WAVERYS</td>
+<td><a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/description" target="_blank" rel="noopener noreferrer">WAVERYS</a></td>
           <td>Copernicus Marine (Data Marine)</td>
           <td>Global wave reanalysis</td>
           <td>~0.2°</td>
@@ -146,7 +176,7 @@
           <td>Significant wave height, periods, direction, swell, wind waves, spectra</td>
         </tr>
         <tr>
-          <td>ERA5</td>
+<td><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels" target="_blank" rel="noopener noreferrer">ERA5</a></td>
           <td>Copernicus (CDS Climate) / ECMWF</td>
           <td>Global reanalysis (coupled atmosphere–wave)</td>
           <td>~~0.25-0.36°</td>
@@ -155,7 +185,7 @@
           <td>Wave height, mean/peak period and direction, spectra</td>
         </tr>
         <tr>
-          <td>WAVEWATCH3</td>
+<td><a href="https://pae-paha.pacioos.hawaii.edu/erddap/griddap/NWW3_Global_Best.html" target="_blank" rel="noopener noreferrer">WAVEWATCH3</a></td>
           <td>PacIOOS / UH Mānoa SOEST</td>
           <td>Regional wave forecast model (WAVEWATCH III), forecast archive</td>
           <td>~5 km (0.05°)</td>
@@ -164,7 +194,7 @@
           <td>Total, swell and wind-wave height, period, direction</td>
         </tr>
         <tr>
-          <td>WAVEWATCH3 hindcast</td>
+<td><a href="https://www.ncei.noaa.gov/archive/accession/NCEP-WAVEWATCH" target="_blank" rel="noopener noreferrer">WAVEWATCH3 hindcast</a></td>
           <td>NOAA/NCEP EMC</td>
           <td>Production hindcast: multi-grid WAVEWATCH III forced by operational NCEP winds and ice, no wave data assimilation</td>
           <td>0.5° global</td>
@@ -182,7 +212,7 @@
           <td>Wave height, direction, period</td>
         </tr>
         <tr>
-          <td>SWAN CORA PAC</td>
+<td><a href="https://aws.amazon.com/marketplace/pp/prodview-ihlw2uikmb3gi" target="_blank" rel="noopener noreferrer">SWAN CORA PAC</a></td>
           <td>NOAA NOS CO-OPS</td>
           <td>Coupled ADCIRC + SWAN coastal reanalysis</td>
           <td>200–500 m at the coast (unstructured mesh)</td>
@@ -197,6 +227,10 @@
   <div class="notes">
 
   </div>
+  <h2 id="temporal-spatial-visuals">Temporal and Spatial Visuals</h2>
+<h2 id="comparisons">Comparisons</h2>
+  <h2 id="overlap-with-ncrmp">Overlap with NCRMP</h2>
+  <h2 id="wave-exposure">Wave Exposure</h2>
 </main>
 </body>
 </html>
@@ -226,5 +260,6 @@
 Last updated: 2026-12-07 · <a href="https://github.com/USER/REPO">View repository</a>
     </footer>
   </main>
+  </div>
 </body>
 </html>
