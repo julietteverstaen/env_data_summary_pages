@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Environmental Data Summary</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17324d;
+        --muted: #5e7183;
+        --line: #d7e1e8;
+        --panel: #f4f8fa;
+        --accent: #176b87;
+        --accent-light: #e5f2f5;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fff;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+
+      aside {
+        padding: 2rem 1.25rem;
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        margin: 0 0 .5rem;
+        color: var(--muted);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      nav h2 {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+      }
+
+      nav ul {
+        display: grid;
+        gap: .35rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      nav a {
+        display: block;
+        padding: .65rem .75rem;
+        color: var(--ink);
+        border-radius: .4rem;
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        color: var(--accent);
+        background: var(--accent-light);
+        outline: none;
+      }
+
+      main {
+        width: min(900px, 100%);
+        padding: clamp(3rem, 9vw, 8rem) clamp(1.5rem, 8vw, 8rem);
+      }
+
+      h1 {
+        max-width: 700px;
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 4.8rem);
+        line-height: 1.05;
+        letter-spacing: -.04em;
+      }
+
+      .intro {
+        max-width: 600px;
+        margin: 1.5rem 0 0;
+        color: var(--muted);
+        font-size: 1.15rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 640px) {
+        .layout { grid-template-columns: 1fr; }
+        aside { border-right: 0; border-bottom: 1px solid var(--line); }
+        main { padding-top: 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <p class="eyebrow">Contents</p>
+        <nav aria-label="Environmental data summaries">
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="waves/">Waves</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <p class="eyebrow">Environmental data</p>
+        <h1>Environmental Data Summary</h1>
+        <p class="intro">Explore summaries of environmental observations using the sections in the table of contents.</p>
+      </main>
+    </div>
+  </body>
+</html>
