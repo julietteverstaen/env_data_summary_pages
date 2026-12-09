@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wave conditions and exposure at coral reef survey sites</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17324d;
+        --muted: #5e7183;
+        --line: #d7e1e8;
+        --panel: #f4f8fa;
+        --accent: #176b87;
+        --accent-light: #e5f2f5;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fff;
+        line-height: 1.6;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+      aside {
+        padding: 2rem 1.25rem;
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+      }
+      .eyebrow {
+        margin: 0 0 .5rem;
+        color: var(--muted);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      nav h2 { margin: 0 0 1rem; font-size: 1rem; }
+      nav ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+      nav a {
+        display: block;
+        padding: .65rem .75rem;
+        color: var(--ink);
+        border-radius: .4rem;
+        text-decoration: none;
+      }
+      nav a:hover, nav a:focus-visible {
+        color: var(--accent);
+        background: var(--accent-light);
+        outline: none;
+      }
+      main {
+        width: min(1000px, 100%);
+        padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 8vw, 8rem);
+      }
+      h1 {
+        max-width: 800px;
+        margin: 0 0 1.5rem;
+        font-size: clamp(2.4rem, 6vw, 4.8rem);
+        line-height: 1.05;
+        letter-spacing: -.04em;
+      }
+      h2 {
+        margin: 4rem 0 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 1.5rem;
+      }
+      h3 { margin: 2.5rem 0 .75rem; scroll-margin-top: 1.5rem; }
+      p, ul, ol, table, figure { max-width: 800px; }
+      p { margin: 0 0 1rem; }
+      a { color: var(--accent); }
+      ul, ol { padding-left: 1.5rem; }
+      table { width: 100%; margin: 1rem 0 1.5rem; border-collapse: collapse; }
+      th, td { padding: .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+      th { background: var(--panel); }
+      img { display: block; max-width: 100%; height: auto; margin: 1rem 0 1.5rem; }
+      code { padding: .1rem .25rem; background: var(--panel); border-radius: .2rem; }
+      @media (max-width: 640px) {
+        .layout { grid-template-columns: 1fr; }
+        aside { border-right: 0; border-bottom: 1px solid var(--line); }
+        main { padding-top: 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <p class="eyebrow"><a href="../">← Back to landing page</a></p>
+        <nav aria-label="Wave page sections">
+          <h2>Contents</h2>
+          <ul>
+            <li><a href="#intro">Intro</a></li>
+            <li><a href="#data-sources">Data Sources</a></li>
+            <li><a href="#methods">Methods</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#limitations">Limitations</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <section id="intro">
+          <h1>Wave conditions and exposure at coral reef survey sites</h1>
+          <p>This project summarizes modeled historical waves at National Coral Reef Monitoring Program (NCRMP) survey locations. It also estimates wave exposure at survey sites and at alternative points along the 15 m depth contour.</p>
+          <p>These are modeled indices, not direct measurements of waves at the reef.</p>
+          <h3>What the project produces</h3>
+          <p>The workflow has two related products:</p>
+          <ol>
+            <li><strong>Wave-condition summaries</strong> describe wave height, period, and direction over time windows ending on survey dates.</li>
+            <li><strong>Wave-exposure summaries</strong> estimate wave power after applying a directional coastline mask. Exposure is calculated for survey visits and for points along the 15 m depth contour.</li>
+          </ol>
+          <p>The wave-condition summaries and exposure calculations are separate products. A table containing wave conditions is not necessarily an exposure table.</p>
+        </section>
+
+        <section id="data-sources">
+          <h2>Data sources</h2>
+          <p>The project documents the following modeled wave sources. The sources have different grids, definitions, and coverage, so their outputs are not automatically interchangeable.</p>
+          <table>
+            <thead><tr><th>Source</th><th>Description in the project</th><th>Resolution or period documented</th></tr></thead>
+            <tbody>
+              <tr><td>Copernicus WAVERYS</td><td>Global wave reanalysis</td><td>Approximately 0.2 degrees; 3-hourly; 1980-present.</td></tr>
+              <tr><td>NOAA WW3 hindcast</td><td>NOAA multi_1 glo_30m hindcast</td><td>Approximately 0.5 degrees; February 2005–May 2019 in the documented workstation run.</td></tr>
+              <tr><td>PacIOOS global WW3</td><td>Global WW3 source listed among the supported sources</td><td>The project uses it as a selectable wave source.</td></tr>
+              <tr><td>ERA5 waves</td><td>Global reanalysis</td><td>Approximately 0.25–0.36 degrees; hourly; 1979-present in the source reference.</td></tr>
+              <tr><td>PacIOOS SWAN</td><td>Regional nearshore SWAN model</td><td>Approximately 500 m; regional hindcast/forecast.</td></tr>
+              <tr><td>NOAA CORA PAC</td><td>Unstructured nearshore SWAN hindcast</td><td>Variable mesh spacing; hourly; 1979–2025 in the source reference.</td></tr>
+            </tbody>
+          </table>
+          <img src="assets/wave_survey_coverage_combined.png" alt="Wave survey coverage">
+          <h3>Storage</h3>
+          <p>Raw wave files are large and are stored outside the repository in a <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share;tab=objects?forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1&amp;prefix=&amp;forceOnObjectsSortingFiltering=false&amp;rapt=AEjHL4Ox4uVB58nHIiFQHPo85AqGR7trxeqznniKJu-_R-hMv9isYtK8Y8VWSMSG84Z7yKyrIzvhHZIyUApE7nqfztC-j7NtM4B4KoiYrG4tucy11YnESgA">shared mounted bucket datadownload/waves folder</a> at <code>nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves</code>. Analytical outputs remain in the repository. Wave timeseries and wave exposure outputs for NCRMP sites only are also located in the <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/outputs/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&amp;forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1">shared mounted bucket outputs/waves folder</a>.</p>
+          <h3>Coverage is not validity</h3>
+          <p>A downloaded file or a same-month overlap between a survey and a source does not prove that valid wave values exist for the exact survey date, site, or complete lookback window. The matching QA files record missing and partial results and should be checked before interpreting or comparing estimates.</p>
+        </section>
+
+        <section id="methods">
+          <h2>Methods and measures</h2>
+          <h3>From waves to exposure</h3>
+          <p>For each point, the workflow reads wave height, period, and incoming direction from the nearest available wave-data grid cell. Wave power increases with wave height squared and with period: if period stays the same, doubling wave height gives four times the power.</p>
+          <p>The project creates a wave swath by checking directions around the island. Directions are checked in 1-degree steps using lines extending 100 km. If a line crosses the selected island's coastline, that direction is blocked; otherwise it is open.</p>
+          <p>At each valid time step:</p>
+          <ul><li>power from an open direction contributes to exposure;</li><li>power from a blocked direction contributes zero;</li><li>missing wave data are excluded, not treated as calm conditions.</li></ul>
+          <p>The wave swath is therefore part of the exposure calculation, rather than a separate quantity added afterward.</p>
+          <h3>Output measures</h3>
+          <p>The main exposure variables are:</p>
+          <table><thead><tr><th>Variable</th><th>Meaning</th></tr></thead><tbody>
+            <tr><td><code>mean_wave_power_kw_m</code></td><td>Average offshore wave power before directional sheltering, in kilowatts per metre.</td></tr>
+            <tr><td><code>mean_exposed_wave_power_kw_m</code></td><td>Average power after applying the wave swath. Blocked waves contribute zero.</td></tr>
+            <tr><td><code>q05_exposed_wave_power_kw_m</code></td><td>5th percentile of exposed wave power in the selected window.</td></tr>
+            <tr><td><code>q95_exposed_wave_power_kw_m</code></td><td>95th percentile of exposed wave power in the selected window.</td></tr>
+            <tr><td><code>sd_exposed_wave_power_kw_m</code></td><td>Standard deviation of exposed wave power in the selected window.</td></tr>
+            <tr><td><code>integrated_exposure_kwh_m</code></td><td>Exposed power accumulated over the available time steps, in kilowatt-hours per metre.</td></tr>
+            <tr><td><code>open_direction_fraction</code></td><td>Fraction of valid wave records arriving from open directions. This is not the fraction of the compass that is open.</td></tr>
+          </tbody></table>
+          <p>The repository uses the lowercase spelling <code>mean_wave_power_kw_m</code>; <code>Mean_wave_power_kw_m</code> is not the output column spelling used by the scripts.</p>
+          <p>Other output fields include the number of valid records, the number of exposed records, and coverage. For annual contour results, coverage is measured against the expected number of source-cadence records in the calendar year.</p>
+          <h3>CORA measures</h3>
+          <p>CORA results are labeled as power proxies. The primary CORA series uses valid height and period at the selected nearby node without applying a shoreline mask. The alternative multiplies power by the open-direction indicator. The alternative can double-count sheltering already represented by the nearshore model.</p>
+          <p>Neither CORA result is exact finite-depth wave-energy flux.</p>
+        </section>
+
+        <section id="results">
+          <h2>Results and outputs</h2>
+          <p>The project stores outputs in separate folders for wave-condition summaries, exposure, comparisons, and coverage.</p>
+          <h3>Coverage overview</h3>
+          <p>The figure below combines the documented coverage and survey-overlap views. It shows downloaded-history coverage, survey visits and potential same-month matches, and source-by-unit/year coverage views. Potential overlap is a screening indicator; it does not prove valid values or complete extraction windows.</p>
+          <img src="assets/plots/wave_survey_coverage_combined.png" alt="Wave data coverage and potential SurveyMaster overlap">
+          <h3>Spatial exposure outputs</h3>
+          <p>The project produces separate spatial products for contour points at 15-m and NCRMP survey locations. The examples below are from the documented WAVERYS outputs for Oahu.</p>
+          <p><strong>Annual exposure at 15 m contour points</strong></p>
+          <img src="assets/plots/contour_waverys_oahu.png" alt="WAVERYS annual contour exposure for Oahu">
+          <p><strong>Mean exposure at survey locations</strong></p>
+          <img src="assets/plots/survey_exposure_waverys_oahu_mean.png" alt="WAVERYS mean survey-site exposure for Oahu">
+          <p>The contour product summarizes alternative target points by year. The survey-site product summarizes exposure over survey-visit lookback windows. Matching QA tables should be reviewed for both products.</p>
+          <h3>Annual contour trend</h3>
+          <p>This plot summarizes the annual contour exposure output across the documented contour results.</p>
+          <img src="assets/plots/contour_waverys_annual_timeseries.png" alt="WAVERYS annual contour exposure time series">
+          <h3>Results described in the repository snapshot</h3>
+          <p>The repository's wave-exposure output guide describes:</p>
+          <ul><li>WAVERYS survey exposure for 9,787 deduplicated visits across 44 survey units and 13 windows.</li><li>WAVERYS annual contour results for 2,145 points in Guam, Hawaii, and Oahu for 2000–2026; 2026 has incomplete annual coverage.</li><li>WW3 survey exposure for 9,787 deduplicated visits and 13 date-based lookback windows, with missing and partial windows.</li><li>CORA Oahu survey results for 450 visits, with a primary modeled power proxy and a directional-mask sensitivity alternative.</li><li>ERA5 contour and survey-exposure outputs, including missing files and partial or out-of-range windows.</li></ul>
+          <p>These counts and descriptions refer to the outputs documented in the repository snapshot. They are not a claim that every source covers every site, date, or window.</p>
+          <h3>Quality assurance</h3>
+          <p>Exposure results have matching QA tables. The QA records statuses and coverage, including cases with no local wave files, dates outside a source record, invalid source values, incomplete windows, or points without a nearby CORA node. QA records are included in the mounted bucket outputs/waves folder.</p>
+          <p>Missing estimates are not zero exposure. Partial windows and partial years are not complete windows or complete annual energy totals.</p>
+        </section>
+
+        <section id="limitations">
+          <h2>Limitations and interpretation</h2>
+          <h3>Exposure is an index</h3>
+          <p>The project describes exposure as a modeled index and a broad directional screening estimate. It is not a direct measurement of waves at the reef and is not a detailed nearshore wave simulation.</p>
+          <p>For structured-grid calculations, the method does not simulate refraction, diffraction, shoaling, or breaking at each reef. Bathymetry locates contour points; it does not transform the waves. Directional blocking is all-or-nothing and checks only the selected island's coastline.</p>
+          <p>An extra coastline mask can double-count sheltering already represented by a SWAN model. The same issue can affect the directional-mask alternative in CORA results.</p>
+          <h3>Source differences</h3>
+          <p>WAVERYS, NOAA WW3 hindcast, PacIOOS global WW3, ERA5, SWAN, and CORA provide modeled height, period, and direction with different grids, definitions, and coverage. Comparisons between sources should use matching dates, windows, and coverage. Source agreement is exploratory model agreement, not validation against observations.</p>
+          <h3>Missing and partial data</h3>
+          <p>Downloads do not guarantee usable records for every site or date. A missing value is not a calm condition and should not be interpreted as zero exposure. Incomplete years, including the current year in the documented results, should not be compared as though they were complete annual energy totals.</p>
+          <p>Same-month overlap is only a screening indicator. It does not prove availability on the exact survey date, valid values, site representativeness, or complete lookback windows.</p>
+          <h3>CORA coverage</h3>
+          <p>CORA covers the Main Hawaiian Islands and the Northwestern Hawaiian Islands in the documented archive, but not Guam, the Marianas, or American Samoa. A nearby eligible positive-depth node is required. The documented maximum node distance is 0.5 km unless changed in the calculation settings.</p>
+          <h3>Known source limitations documented by the project</h3>
+          <p>The pipeline notes document that:</p>
+          <ul><li>the July–September 2013 WW3 files have weaker validation because NOAA checksum sidecars were unavailable;</li><li>WW3 Oahu and Kauai records before August 2015 are affected by a land-masked grid cell;</li><li>nine surveyed islands have no bounding box in the documented setup: Stingray, Supply, Anatahan, Pathfinder, Arakane, Santa_Rosa, Lehua, Molokini, and Kaula.</li></ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

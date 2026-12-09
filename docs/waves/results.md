@@ -15,7 +15,7 @@ The figure below combines the documented coverage and survey-overlap views. It s
 
 ## Spatial exposure outputs
 
-The project produces separate spatial products for contour points and survey locations. The examples below are from the documented WAVERYS outputs for Oahu.
+The project produces separate spatial products for contour points at 15-m and NCRMP survey locations. The examples below are from the documented WAVERYS outputs for Oahu.
 
 **Annual exposure at 15 m contour points**
 
@@ -33,23 +33,6 @@ This plot summarizes the annual contour exposure output across the documented co
 
 ![WAVERYS annual contour exposure time series](assets/plots/contour_waverys_annual_timeseries.png)
 
-```text
-outputs/
-  data/
-    wave_timeseries/          Wave summaries and merged tables
-    wave_exposure/
-      survey_visits/          Survey exposure, QA, and manifests
-      contour/                Contour exposure, QA, and manifests
-    comparisons/              Comparison tables
-    coverage/                 Coverage and survey-overlap tables
-  plots/
-    wave_timeseries/
-    wave_exposure/
-      islands/<island>/        Survey, contour, and geometry maps
-      summary/                 Summaries, including single-island summaries
-    comparisons/
-    coverage/
-```
 
 ## Results described in the repository snapshot
 
@@ -65,7 +48,7 @@ These counts and descriptions refer to the outputs documented in the repository 
 
 ## Quality assurance
 
-Exposure results have matching QA tables. The QA records statuses and coverage, including cases with no local wave files, dates outside a source record, invalid source values, incomplete windows, or points without a nearby CORA node.
+Exposure results have matching QA tables. The QA records statuses and coverage, including cases with no local wave files, dates outside a source record, invalid source values, incomplete windows, or points without a nearby CORA node. QA records are included in the mounted bucket outputs/waves folder.
 
 Missing estimates are not zero exposure. Partial windows and partial years are not complete windows or complete annual energy totals.
 

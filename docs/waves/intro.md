@@ -18,15 +18,3 @@ The workflow has two related products:
 
 The wave-condition summaries and exposure calculations are separate products. A table containing wave conditions is not necessarily an exposure table.
 
-## Start here
-
-- [Workflow](workflow.html): what each numbered step does.
-- [Methods and measures](methods.html): how wave power and exposure are calculated, and what the output variables mean.
-- [Data sources](data-sources.html): the modeled wave sources used or documented by the project.
-- [Results and outputs](results.html): the output organization and the results described in the project files.
-- [Limitations](limitations.html): coverage, interpretation, and known limitations.
-
-## Main interpretation
-
-For structured grids, the exposure calculation uses a deep-water wave-power approximation and a coastline mask for incoming directions. It does not simulate refraction, diffraction, shoaling, or breaking at each reef. The result is a broad directional screening estimate, not a detailed nearshore wave simulation or a measurement of actual energy at 15 m depth.
-

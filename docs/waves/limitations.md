@@ -25,7 +25,7 @@ Same-month overlap is only a screening indicator. It does not prove availability
 
 ## CORA coverage
 
-CORA covers Hawaii in the documented archive, but not Guam, the Marianas, or American Samoa. A nearby eligible positive-depth node is required. The documented maximum node distance is 0.5 km unless changed in the calculation settings.
+CORA covers the Main Hawaiian Islands and the Northwestern Hawaiian Islands in the documented archive, but not Guam, the Marianas, or American Samoa. A nearby eligible positive-depth node is required. The documented maximum node distance is 0.5 km unless changed in the calculation settings.
 
 ## Known source limitations documented by the project
 
