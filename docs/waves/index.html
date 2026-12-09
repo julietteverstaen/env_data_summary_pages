@@ -58,13 +58,14 @@
         outline: none;
       }
       main {
-        width: min(1000px, 100%);
+        width: 100%;
+        max-width: none;
         padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 8vw, 8rem);
       }
       h1 {
         max-width: 800px;
         margin: 0 0 1.5rem;
-        font-size: clamp(2.4rem, 6vw, 4.8rem);
+        font-size: clamp(1.8rem, 4vw, 3.2rem);
         line-height: 1.05;
         letter-spacing: -.04em;
       }
@@ -75,7 +76,7 @@
         scroll-margin-top: 1.5rem;
       }
       h3 { margin: 2.5rem 0 .75rem; scroll-margin-top: 1.5rem; }
-      p, ul, ol, table, figure { max-width: 800px; }
+      p, ul, ol, table, figure { max-width: none; }
       p { margin: 0 0 1rem; }
       a { color: var(--accent); }
       ul, ol { padding-left: 1.5rem; }
@@ -83,6 +84,15 @@
       th, td { padding: .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
       th { background: var(--panel); }
       img { display: block; max-width: 100%; height: auto; margin: 1rem 0 1.5rem; }
+      .zoomable { cursor: zoom-in; }
+      .zoomable:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+      .zoomable.is-zoomed {
+        position: relative;
+        z-index: 2;
+        max-width: none;
+        width: min(1200px, 90vw);
+        cursor: zoom-out;
+      }
       code { padding: .1rem .25rem; background: var(--panel); border-radius: .2rem; }
       @media (max-width: 640px) {
         .layout { grid-template-columns: 1fr; }
@@ -94,9 +104,8 @@
   <body>
     <div class="layout">
       <aside>
-        <p class="eyebrow"><a href="../">← Back to landing page</a></p>
+        <p class="eyebrow"><a href="../">← Landing page</a></p>
         <nav aria-label="Wave page sections">
-          <h2>Contents</h2>
           <ul>
             <li><a href="#intro">Intro</a></li>
             <li><a href="#data-sources">Data Sources</a></li>
@@ -135,7 +144,7 @@
               <tr><td>NOAA CORA PAC</td><td>Unstructured nearshore SWAN hindcast</td><td>Variable mesh spacing; hourly; 1979–2025 in the source reference.</td></tr>
             </tbody>
           </table>
-          <img src="assets/wave_survey_coverage_combined.png" alt="Wave survey coverage">
+
           <h3>Storage</h3>
           <p>Raw wave files are large and are stored outside the repository in a <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share;tab=objects?forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1&amp;prefix=&amp;forceOnObjectsSortingFiltering=false&amp;rapt=AEjHL4Ox4uVB58nHIiFQHPo85AqGR7trxeqznniKJu-_R-hMv9isYtK8Y8VWSMSG84Z7yKyrIzvhHZIyUApE7nqfztC-j7NtM4B4KoiYrG4tucy11YnESgA">shared mounted bucket datadownload/waves folder</a> at <code>nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves</code>. Analytical outputs remain in the repository. Wave timeseries and wave exposure outputs for NCRMP sites only are also located in the <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/outputs/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&amp;forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1">shared mounted bucket outputs/waves folder</a>.</p>
           <h3>Coverage is not validity</h3>
@@ -173,7 +182,7 @@
           <p>The project stores outputs in separate folders for wave-condition summaries, exposure, comparisons, and coverage.</p>
           <h3>Coverage overview</h3>
           <p>The figure below combines the documented coverage and survey-overlap views. It shows downloaded-history coverage, survey visits and potential same-month matches, and source-by-unit/year coverage views. Potential overlap is a screening indicator; it does not prove valid values or complete extraction windows.</p>
-          <img src="assets/plots/wave_survey_coverage_combined.png" alt="Wave data coverage and potential SurveyMaster overlap">
+          <img class="zoomable" tabindex="0" role="button" src="assets/plots/wave_survey_coverage_combined.png" alt="Wave data coverage and potential SurveyMaster overlap">
           <h3>Spatial exposure outputs</h3>
           <p>The project produces separate spatial products for contour points at 15-m and NCRMP survey locations. The examples below are from the documented WAVERYS outputs for Oahu.</p>
           <p><strong>Annual exposure at 15 m contour points</strong></p>
@@ -212,5 +221,16 @@
         </section>
       </main>
     </div>
+    <script>
+      document.querySelectorAll('.zoomable').forEach((image) => {
+        image.addEventListener('click', () => image.classList.toggle('is-zoomed'));
+        image.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            image.classList.toggle('is-zoomed');
+          }
+        });
+      });
+    </script>
   </body>
 </html>
