@@ -23,6 +23,7 @@
         color: var(--ink);
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: #fff;
+        font-size: 1.1rem;
         line-height: 1.6;
       }
       .layout {
@@ -121,20 +122,19 @@
           <h1>Wave conditions and exposure at coral reef survey sites</h1>
           <p>This project summarizes modeled historical waves at National Coral Reef Monitoring Program (NCRMP) survey locations. It also estimates wave exposure at survey sites and at alternative points along the 15 m depth contour.</p>
           <p>These are modeled indices, not direct measurements of waves at the reef.</p>
-          <h3>What the project produces</h3>
-          <p>The workflow has two related products:</p>
+          <h3>Products</h3>
           <ol>
-            <li><strong>Wave-condition summaries</strong> describe wave height, period, and direction over time windows ending on survey dates.</li>
+            <li><strong>Wave-condition summaries</strong> classic EDS summaries describing wave height, period, and direction over time windows ending on survey dates.</li>
             <li><strong>Wave-exposure summaries</strong> estimate wave power after applying a directional coastline mask. Exposure is calculated for survey visits and for points along the 15 m depth contour.</li>
           </ol>
-          <p>The wave-condition summaries and exposure calculations are separate products. A table containing wave conditions is not necessarily an exposure table.</p>
+        
         </section>
 
         <section id="data-sources">
           <h2>Data sources</h2>
           <p>The project documents the following modeled wave sources. The sources have different grids, definitions, and coverage, so their outputs are not automatically interchangeable.</p>
           <table>
-            <thead><tr><th>Source</th><th>Description in the project</th><th>Resolution or period documented</th></tr></thead>
+            <thead><tr><th>Source</th><th>Description</th><th>Resolution or period documented</th></tr></thead>
             <tbody>
               <tr><td>Copernicus WAVERYS</td><td>Global wave reanalysis</td><td>Approximately 0.2 degrees; 3-hourly; 1980-present.</td></tr>
               <tr><td>NOAA WW3 hindcast</td><td>NOAA multi_1 glo_30m hindcast</td><td>Approximately 0.5 degrees; February 2005–May 2019 in the documented workstation run.</td></tr>
@@ -146,7 +146,7 @@
           </table>
 
           <h3>Storage</h3>
-          <p>Raw wave files are large and are stored outside the repository in a <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share;tab=objects?forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1&amp;prefix=&amp;forceOnObjectsSortingFiltering=false&amp;rapt=AEjHL4Ox4uVB58nHIiFQHPo85AqGR7trxeqznniKJu-_R-hMv9isYtK8Y8VWSMSG84Z7yKyrIzvhHZIyUApE7nqfztC-j7NtM4B4KoiYrG4tucy11YnESgA">shared mounted bucket datadownload/waves folder</a> at <code>nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves</code>. Analytical outputs remain in the repository. Wave timeseries and wave exposure outputs for NCRMP sites only are also located in the <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/outputs/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&amp;forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1">shared mounted bucket outputs/waves folder</a>.</p>
+          <p>Raw wave files are large and are stored outside the repository in a shared mounted bucket at <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share;tab=objects?forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1&amp;prefix=&amp;forceOnObjectsSortingFiltering=false&amp;rapt=AEjHL4Ox4uVB58nHIiFQHPo85AqGR7trxeqznniKJu-_R-hMv9isYtK8Y8VWSMSG84Z7yKyrIzvhHZIyUApE7nqfztC-j7NtM4B4KoiYrG4tucy11YnESgA">nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/data_download/waves</a>. Analytical outputs remain in the repository. Wave timeseries and wave exposure outputs for NCRMP sites only are also located in the <a href="https://console.cloud.google.com/storage/browser/nmfs-pifsc-esd-center-share/Environmental_Data_Summary/island/outputs/waves?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&amp;forceOnBucketsSortingFiltering=true&amp;project=ggn-nmfs-pi-infra-1">shared mounted bucket outputs/waves folder</a>.</p>
           <h3>Coverage is not validity</h3>
           <p>A downloaded file or a same-month overlap between a survey and a source does not prove that valid wave values exist for the exact survey date, site, or complete lookback window. The matching QA files record missing and partial results and should be checked before interpreting or comparing estimates.</p>
         </section>
